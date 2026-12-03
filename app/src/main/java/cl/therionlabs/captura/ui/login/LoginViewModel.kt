@@ -20,7 +20,7 @@ data class LoginUiState(
     val username: String = "",
     val password: String = "",
     val cargando: Boolean = false,
-    @param:StringRes val error: Int? = null,
+    @StringRes val error: Int? = null,
 ) {
     val puedeIngresar: Boolean get() = username.isNotBlank() && password.isNotEmpty() && !cargando
 }

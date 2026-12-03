@@ -14,7 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 @Singleton
 class ConnectivityObserver @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+    @ApplicationContext private val context: Context,
 ) {
     private val connectivityManager = context.getSystemService(ConnectivityManager::class.java)
 

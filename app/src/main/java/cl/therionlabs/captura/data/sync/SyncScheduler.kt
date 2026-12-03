@@ -14,7 +14,7 @@ import javax.inject.Singleton
 
 @Singleton
 class SyncScheduler @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+    @ApplicationContext private val context: Context,
 ) {
     fun programar() {
         val request = OneTimeWorkRequestBuilder<SyncWorker>()

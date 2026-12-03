@@ -94,7 +94,7 @@ fun ListaScreen(viewModel: ListaViewModel = hiltViewModel()) {
 @Preview(showBackground = true)
 @Composable
 fun ListaScreenContent(
-    state: ListaUiState = ListaUiState(),
+    state: ListaUiState = ListaUiState(cargando = false),
     actualizar: () -> Unit = {},
     cerrarSesion: () -> Unit = {},
 ) {
@@ -151,7 +151,7 @@ fun ListaScreenContent(
                     }
                     state.prospectos.isEmpty() && state.error != null -> EstadoVacio(
                         icono = Icons.Outlined.CloudOff,
-                        titulo = stringResource(state.error!!),
+                        titulo = stringResource(state.error),
                         detalle = stringResource(R.string.lista_error_detalle),
                         onReintentar = actualizar,
                     )

@@ -6,7 +6,6 @@ import okhttp3.Response
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Agrega el token de la sesión a cada petición y cierra la sesión si el servidor la rechaza. */
 @Singleton
 class AuthInterceptor @Inject constructor(
     private val sessionManager: SessionManager,
@@ -22,7 +21,6 @@ class AuthInterceptor @Inject constructor(
         }
 
         val response = chain.proceed(request)
-        // La sesión se revocó o ya no existe en el servidor: se vuelve al login.
         if (response.code == 401 && token != null && sessionManager.token == token) {
             sessionManager.limpiar()
         }
